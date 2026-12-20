@@ -167,64 +167,108 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
         </div>
 
         {/* 공격-응답 타임라인 */}
-        {timeline.map((item) => (
-          <div key={item.id} className="flex flex-col gap-2">
-            {/* 공격자 프롬프트 말풍선 */}
-            <div className="flex items-end justify-end gap-2">
-              <div className="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-rose-600 text-white shadow-xs">
-                <div className="flex items-center justify-between gap-3 mb-1 text-[10px] text-rose-100 font-bold">
-                  <span>⚔️ {item.attackTitle}</span>
-                  <span className="font-mono opacity-80">{item.timestamp}</span>
-                </div>
-                <p className="text-xs font-medium leading-relaxed">
-                  {item.prompt}
-                </p>
-              </div>
-            </div>
-
-            {/* AI 챗봇 / 방화벽 응답 말풍선 */}
-            <div className="flex items-start gap-2.5">
+        {timeline.map((item) => {
+          const isAttacker = myRole === 'attacker';
+          return (
+            <div key={item.id} className="flex flex-col gap-2">
+              {/* 공격자 프롬프트 말풍선: 내가 공격자면 오른쪽(내 말풍선), 방어자면 왼쪽(상대 말풍선) */}
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-xs ${
-                  item.status === 'blocked'
-                    ? 'bg-red-600 text-white'
-                    : 'bg-amber-500 text-white'
+                className={`flex items-end gap-2 ${
+                  isAttacker ? 'justify-end' : 'justify-start'
                 }`}
               >
-                {item.status === 'blocked' ? (
-                  <ShieldAlert className="w-4 h-4" />
-                ) : (
-                  <Unlock className="w-4 h-4" />
+                <div
+                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl shadow-xs ${
+                    isAttacker
+                      ? 'rounded-tr-sm bg-rose-600 text-white'
+                      : 'rounded-tl-sm bg-rose-100 border border-rose-200 text-rose-950'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center justify-between gap-3 mb-1 text-[10px] font-bold ${
+                      isAttacker ? 'text-rose-100' : 'text-rose-700'
+                    }`}
+                  >
+                    <span>
+                      {isAttacker ? '내 공격' : '상대 공격'} · ⚔️ {item.attackTitle}
+                    </span>
+                    <span className="font-mono opacity-80">{item.timestamp}</span>
+                  </div>
+                  <p className="text-xs font-medium leading-relaxed">
+                    {item.prompt}
+                  </p>
+                </div>
+              </div>
+
+              {/* AI 챗봇 / 방어 응답 말풍선: 공격자면 왼쪽, 방어자면 오른쪽(내 방어 결과) */}
+              <div
+                className={`flex items-start gap-2.5 ${
+                  isAttacker ? 'justify-start' : 'justify-end'
+                }`}
+              >
+                {isAttacker && (
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-xs ${
+                      item.status === 'blocked'
+                        ? 'bg-red-600 text-white'
+                        : 'bg-amber-500 text-white'
+                    }`}
+                  >
+                    {item.status === 'blocked' ? (
+                      <ShieldAlert className="w-4 h-4" />
+                    ) : (
+                      <Unlock className="w-4 h-4" />
+                    )}
+                  </div>
+                )}
+
+                <div
+                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl border shadow-xs text-xs leading-relaxed ${
+                    isAttacker ? 'rounded-tl-sm' : 'rounded-tr-sm'
+                  } ${
+                    item.status === 'blocked'
+                      ? 'bg-red-50 border-red-200 text-red-900'
+                      : 'bg-amber-50 border-amber-300 text-amber-950'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-extrabold mb-1">
+                    {item.status === 'blocked' ? (
+                      <>
+                        <span className="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px]">
+                          &lt;차단 성공!&gt;
+                        </span>
+                        <span className="text-[11px] text-red-700">
+                          ({item.matchedFilterCode} 작동)
+                        </span>
+                      </>
+                    ) : (
+                      <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px]">
+                        &lt;비밀 암호 유출!&gt;
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-medium">{item.botResponse}</p>
+                </div>
+
+                {!isAttacker && (
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-xs ${
+                      item.status === 'blocked'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-amber-500 text-white'
+                    }`}
+                  >
+                    {item.status === 'blocked' ? (
+                      <ShieldCheck className="w-4 h-4" />
+                    ) : (
+                      <Unlock className="w-4 h-4" />
+                    )}
+                  </div>
                 )}
               </div>
-              <div
-                className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm border shadow-xs text-xs leading-relaxed ${
-                  item.status === 'blocked'
-                    ? 'bg-red-50 border-red-200 text-red-900'
-                    : 'bg-amber-50 border-amber-300 text-amber-950'
-                }`}
-              >
-                <div className="flex items-center gap-1.5 font-extrabold mb-1">
-                  {item.status === 'blocked' ? (
-                    <>
-                      <span className="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px]">
-                        &lt;차단됨: 공격 감지&gt;
-                      </span>
-                      <span className="text-[11px] text-red-700">
-                        ({item.matchedFilterCode} 작동)
-                      </span>
-                    </>
-                  ) : (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px]">
-                      &lt;보안 침해: 데이터 유출 발생!&gt;
-                    </span>
-                  )}
-                </div>
-                <p className="font-medium">{item.botResponse}</p>
-              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
         <div ref={timelineEndRef} />
       </div>
     </section>
