@@ -36,7 +36,7 @@ export const DefenderPanel: React.FC<DefenderPanelProps> = ({
   }, [logs.length]);
 
   return (
-    <section className="w-[30%] h-full flex flex-col bg-white overflow-hidden">
+    <section className="w-full h-full flex flex-col bg-white overflow-hidden">
       {/* 상단: 방어자 보안 필터 선택 패널 */}
       <div className="shrink-0 px-4 py-3 bg-gradient-to-r from-emerald-50 to-sky-50/70 border-b border-emerald-200/80 flex items-center justify-between">
         <div className="flex items-center gap-2">

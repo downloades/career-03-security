@@ -32,7 +32,7 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
   const isMyTurn = myRole === 'attacker';
 
   return (
-    <section className="w-[32%] h-full flex flex-col bg-white border-r border-slate-200 overflow-hidden">
+    <section className="w-full h-full flex flex-col bg-white overflow-hidden">
       {/* 패널 헤더 */}
       <div className="shrink-0 px-4 py-3 bg-gradient-to-r from-rose-50 to-orange-50/70 border-b border-rose-200/80 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -75,7 +75,7 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
                 상대방이 공격을 준비 중입니다...
               </h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                오른쪽에서 보안 필터(최대 2개)를 골라 다가오는 속임수 공격을 막아내세요!
+                왼쪽에서 보안 필터(최대 2개)를 골라 다가오는 속임수 공격을 막아내세요!
               </p>
             </div>
             {mode === '1p' && aiAttackCountdown !== null && (

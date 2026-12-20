@@ -4,6 +4,7 @@ import { LobbyScreen } from './components/LobbyScreen';
 import { AttackerPanel } from './components/AttackerPanel';
 import { ChatbotCenterPanel } from './components/ChatbotCenterPanel';
 import { DefenderPanel } from './components/DefenderPanel';
+import { OnboardingTour } from './components/OnboardingTour';
 import { ATTACK_CARDS, ATTACK_MAP, FILTER_CARDS, FILTER_MAP } from './data/gameData';
 import { AttackId, FilterId, GameMode, Role, RoomState, SecurityLog, TimelineMessage } from './types';
 
@@ -47,9 +48,11 @@ export function App() {
   const [aiAttackCountdown, setAiAttackCountdown] = useState<number | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [showTour, setShowTour] = useState(false);
 
   const wsRef = useRef<WebSocket | null>(null);
   const aiTimerRef = useRef<number | null>(null);
+  const prevInGameRef = useRef(false);
 
   const clearAiTimers = useCallback(() => {
     if (aiTimerRef.current !== null) {
@@ -378,6 +381,15 @@ export function App() {
 
   const inGame = roomState.phase === 'playing' && myRole !== null && mode !== null;
 
+  useEffect(() => {
+    if (inGame && !prevInGameRef.current) {
+      setShowTour(true);
+    } else if (!inGame) {
+      setShowTour(false);
+    }
+    prevInGameRef.current = inGame;
+  }, [inGame]);
+
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-slate-50">
       <HeaderBanner
@@ -400,26 +412,70 @@ export function App() {
           onSelectRole={handleSelectRole}
         />
       ) : (
-        <main className="flex-1 flex flex-row overflow-hidden">
-          <AttackerPanel
-            mode={mode}
-            myRole={myRole}
-            selectedAttack={selectedAttack}
-            cooldown={attackCooldown}
-            aiAttackCountdown={aiAttackCountdown}
-            onSelectAttack={setSelectedAttack}
-            onSendAttack={handleSendAttack}
-          />
-          <ChatbotCenterPanel roomState={roomState} myRole={myRole} />
-          <DefenderPanel
-            mode={mode}
-            myRole={myRole}
-            activeFilters={roomState.activeFilters}
-            activeFilterCount={roomState.activeFilterCount}
-            logs={roomState.logs}
-            onToggleFilter={handleToggleFilter}
-          />
+        <main className="flex-1 flex flex-row divide-x divide-slate-200 overflow-hidden">
+          {myRole === 'attacker' ? (
+            <>
+              <div id="tour-left-panel" className="w-[31%] h-full flex flex-col overflow-hidden">
+                <AttackerPanel
+                  mode={mode}
+                  myRole={myRole}
+                  selectedAttack={selectedAttack}
+                  cooldown={attackCooldown}
+                  aiAttackCountdown={aiAttackCountdown}
+                  onSelectAttack={setSelectedAttack}
+                  onSendAttack={handleSendAttack}
+                />
+              </div>
+              <div id="tour-center-panel" className="w-[38%] h-full flex flex-col overflow-hidden">
+                <ChatbotCenterPanel roomState={roomState} myRole={myRole} />
+              </div>
+              <div id="tour-right-panel" className="w-[31%] h-full flex flex-col overflow-hidden">
+                <DefenderPanel
+                  mode={mode}
+                  myRole={myRole}
+                  activeFilters={roomState.activeFilters}
+                  activeFilterCount={roomState.activeFilterCount}
+                  logs={roomState.logs}
+                  onToggleFilter={handleToggleFilter}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div id="tour-left-panel" className="w-[31%] h-full flex flex-col overflow-hidden">
+                <DefenderPanel
+                  mode={mode}
+                  myRole={myRole}
+                  activeFilters={roomState.activeFilters}
+                  activeFilterCount={roomState.activeFilterCount}
+                  logs={roomState.logs}
+                  onToggleFilter={handleToggleFilter}
+                />
+              </div>
+              <div id="tour-center-panel" className="w-[38%] h-full flex flex-col overflow-hidden">
+                <ChatbotCenterPanel roomState={roomState} myRole={myRole} />
+              </div>
+              <div id="tour-right-panel" className="w-[31%] h-full flex flex-col overflow-hidden">
+                <AttackerPanel
+                  mode={mode}
+                  myRole={myRole}
+                  selectedAttack={selectedAttack}
+                  cooldown={attackCooldown}
+                  aiAttackCountdown={aiAttackCountdown}
+                  onSelectAttack={setSelectedAttack}
+                  onSendAttack={handleSendAttack}
+                />
+              </div>
+            </>
+          )}
         </main>
+      )}
+      {inGame && showTour && mode && myRole && (
+        <OnboardingTour
+          mode={mode}
+          myRole={myRole}
+          onClose={() => setShowTour(false)}
+        />
       )}
     </div>
   );
