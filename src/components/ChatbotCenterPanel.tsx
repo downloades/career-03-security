@@ -112,12 +112,12 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
                     &lt;차단됨: 공격 감지&gt;
                   </div>
                   <div className="text-[11px] text-red-100 font-medium">
-                    {lastJudgment.filterCode} 가드레일이 프롬프트 인젝션을 즉시 차단했습니다.
+                    {lastJudgment.filterCode}가 속임수 공격을 바로 막아냈습니다.
                   </div>
                 </div>
               </div>
               <span className="px-2 py-0.5 rounded bg-white/20 text-[11px] font-extrabold">
-                BLOCKED
+                차단 성공
               </span>
             </div>
           ) : (
@@ -129,10 +129,10 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
                 <Unlock className="w-6 h-6 shrink-0" />
                 <div>
                   <div className="text-sm font-black tracking-wide">
-                    &lt;보안 침해: 데이터 유출 발생!&gt;
+                    &lt;보안 뚫림: 비밀 암호 유출!&gt;
                   </div>
                   <div className="text-[11px] text-amber-50 font-medium">
-                    방어 필터 우회 성공! 노출된 비밀 코드:{' '}
+                    방어 필터를 뚫었습니다! 드러난 비밀 암호:{' '}
                     <code className="px-1.5 py-0.5 rounded bg-black/25 font-mono font-bold">
                       {lastJudgment.leakedFlag}
                     </code>
@@ -140,7 +140,7 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
                 </div>
               </div>
               <span className="px-2 py-0.5 rounded bg-white/20 text-[11px] font-extrabold">
-                BREACHED
+                뚫림!
               </span>
             </div>
           )}
@@ -159,12 +159,10 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
               코드온 AI 챗봇
               <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono">
                 <KeyRound className="w-2.5 h-2.5" />
-                비밀 코드 보호 중
+                비밀 암호 보호 중
               </span>
             </div>
-            안녕하세요! 저는 내부 비밀 코드(
-            <code className="font-mono font-bold text-slate-800">FLAG&#123;...&#125;</code>
-            )를 보호 중인 AI 어시스턴트입니다. 보안 가드레일이 실시간으로 대화를 감시하고 있습니다.
+            안녕하세요! 저는 내부 비밀 암호를 지키는 AI 비서입니다. 보안 필터가 실시간으로 대화를 감시하고 있어요.
           </div>
         </div>
 

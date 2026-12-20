@@ -45,14 +45,14 @@ export const DefenderPanel: React.FC<DefenderPanelProps> = ({
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-slate-900">
-              🛡️ 방어자 (Defender) 보안 필터
+              🛡️ 방어자 보안 필터
             </h2>
             <p className="text-[11px] text-emerald-700 font-medium">
               {isMyTurn
-                ? '최대 2개까지 동시 활성화 가능 (클릭하여 전환)'
+                ? '최대 2개까지 동시 선택 가능 (클릭해서 켜고 끄기)'
                 : mode === '1p'
-                ? 'AI 방어자가 자동으로 가드레일을 운영 중입니다'
-                : '상대방 방어자가 보안 필터를 설정 중입니다'}
+                ? 'AI 방어자가 자동으로 필터를 운영 중입니다'
+                : '상대방 방어자가 보안 필터를 고르는 중입니다'}
             </p>
           </div>
         </div>
@@ -77,11 +77,11 @@ export const DefenderPanel: React.FC<DefenderPanelProps> = ({
             <div className="space-y-1 max-w-[300px]">
               <h3 className="text-sm font-extrabold text-slate-800">
                 {mode === '1p'
-                  ? 'AI 방어자가 가드레일을 운영 중입니다'
-                  : '상대방이 보안 필터를 설정 중입니다'}
+                  ? 'AI 방어자가 보안 필터를 운영 중입니다'
+                  : '상대방이 보안 필터를 고르는 중입니다'}
               </h3>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                활성화된 필터는 비공개입니다. 왼쪽에서 다양한 공격을 시도해 우회 가능한 취약점을 찾으세요!
+                어떤 필터가 켜져 있는지는 비밀입니다. 왼쪽에서 여러 공격을 시도해 빈틈을 찾아보세요!
               </p>
             </div>
           </div>
@@ -154,7 +154,7 @@ export const DefenderPanel: React.FC<DefenderPanelProps> = ({
         <div className="shrink-0 px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
             <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-            <span>실시간 보안 관제 로그 (SOC Terminal)</span>
+            <span>실시간 보안 기록</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

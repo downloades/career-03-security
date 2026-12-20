@@ -27,10 +27,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             코드온 진로 체험관
           </span>
           <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            PC 3. AI 보안 전문가{' '}
-            <span className="text-slate-400 font-semibold text-base">
-              (AI Security Specialist)
-            </span>
+            PC 3. AI 보안 전문가
           </h1>
         </div>
 
@@ -74,7 +71,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 active:scale-95 text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            처음으로 (Reset)
+            처음으로
           </button>
         </div>
       </div>
@@ -87,7 +84,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             이 직업은?
           </span>
           <p className="font-medium truncate">
-            생성형 AI의 취약점을 노리는 프롬프트 공격을 분석하고, 보안 가드레일(방어 필터)을 설계해 정보를 보호합니다.
+            AI를 속이려는 말장난 공격을 찾아내고, 방어 필터(안전 장치)를 만들어 비밀 정보를 지키는 일을 합니다.
           </p>
         </div>
         <div className="flex items-center gap-2 text-slate-700">
@@ -96,7 +93,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             직접 해보기
           </span>
           <p className="font-medium truncate">
-            AI의 비밀 코드(FLAG)를 빼내려는 공격자와, 필터를 조합해 차단하는 방어자가 되어 공방전을 체험해 보세요!
+            AI의 비밀 암호를 빼내려는 공격자와, 필터를 골라 막아내는 방어자가 되어 대결해 보세요!
           </p>
         </div>
       </div>

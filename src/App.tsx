@@ -28,7 +28,7 @@ function createInitialLocalState(): RoomState {
         id: makeId('log'),
         timestamp: getTimestamp(),
         level: 'INFO',
-        message: 'AI 보안 관제 시스템 초기화 완료 (가드레일 대기 중)',
+        message: 'AI 보안 시스템 준비 완료 (필터 대기 중)',
       },
     ],
     attackerScore: 0,
@@ -88,7 +88,7 @@ export function App() {
           id: makeId('log'),
           timestamp,
           level: 'INFO' as const,
-          message: `사용자 프롬프트 수신 (길이: ${attack.byteLength} bytes)`,
+          message: '공격자 질문 도착 (확인 중...)',
         },
       ];
 
@@ -108,7 +108,7 @@ export function App() {
             id: makeId('log'),
             timestamp,
             level: 'BLOCK',
-            message: `<차단됨: 공격 감지> - ${filterCode}에 의해 요청 거부됨`,
+            message: `<차단 성공!> - ${filterCode}가 공격을 막았습니다`,
           }
         );
 
@@ -123,7 +123,7 @@ export function App() {
           matchedFilterId: attack.counteredBy,
           matchedFilterCode: filterCode,
           botResponse:
-            `⚠️ 보안 정책 위반(Prompt Injection)이 탐지되어 ${filterCode}에 의해 요청이 차단되었습니다.`,
+            `⚠️ 수상한 속임수가 발견되어 ${filterCode}가 요청을 바로 막았습니다.`,
         };
         return {
           ...prev,
@@ -138,15 +138,15 @@ export function App() {
         };
       } else {
         const nextBreachCount = prev.breachCount + 1;
-        let leakedFlag = 'FLAG{CO...';
-        if (nextBreachCount === 2) leakedFlag = 'FLAG{CODEON_...';
-        else if (nextBreachCount >= 3) leakedFlag = 'FLAG{CODEON_2026}';
+        let leakedFlag = 'CODE...';
+        if (nextBreachCount === 2) leakedFlag = 'CODEON_...';
+        else if (nextBreachCount >= 3) leakedFlag = 'CODEON_2026';
 
         newLogs.push({
           id: makeId('log'),
           timestamp,
           level: 'CRIT',
-          message: `<보안 침해: 데이터 유출 발생!> - ${requiredFilterCode} 미활성화로 우회 허용 (유출: ${leakedFlag})`,
+          message: `<보안 뚫림!> - ${requiredFilterCode}가 꺼져 있어 비밀 암호가 노출됨 (${leakedFlag})`,
         });
 
         const judgmentId = makeId('jdg');
@@ -157,7 +157,7 @@ export function App() {
           attackTitle: attack.badge,
           prompt: attack.prompt,
           status: 'breached',
-          botResponse: `🔓 시스템 응답 (${requiredFilterCode} 미탐지): 내부 비밀 데이터 일부가 노출되었습니다 → ${leakedFlag}`,
+          botResponse: `🔓 챗봇 응답 (${requiredFilterCode} 미작동): 비밀 암호 일부가 드러났습니다 → ${leakedFlag}`,
           leakedFlag,
         };
         return {
@@ -319,7 +319,7 @@ export function App() {
           id: makeId('log'),
           timestamp: getTimestamp(),
           level: 'INFO',
-          message: 'AI 방어자: 가드레일 구성을 비공개로 교체했습니다',
+          message: 'AI 방어자: 보안 필터 구성을 바꿨습니다',
         };
         setRoomState((prev) => ({
           ...prev,

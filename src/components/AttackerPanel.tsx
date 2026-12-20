@@ -41,14 +41,14 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-slate-900">
-              ⚔️ 공격자 (Attacker) 컨트롤 패널
+              ⚔️ 공격자 조작 패널
             </h2>
             <p className="text-[11px] text-rose-700 font-medium">
               {isMyTurn
-                ? '공격 시나리오 카드를 골라 AI 챗봇을 속이세요'
+                ? '공격 카드를 골라 AI 챗봇을 속여 보세요'
                 : mode === '1p'
-                ? 'AI 공격자가 취약점을 탐색 중입니다'
-                : '상대방 플레이어가 공격을 준비 중입니다'}
+                ? 'AI 공격자가 공격을 고르는 중입니다'
+                : '상대방 플레이어가 공격을 고르는 중입니다'}
             </p>
           </div>
         </div>
@@ -75,7 +75,7 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
                 상대방이 공격을 준비 중입니다...
               </h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                오른쪽 패널에서 보안 필터(최대 2개)를 조합해 다가오는 프롬프트 인젝션 공격을 차단하세요!
+                오른쪽에서 보안 필터(최대 2개)를 골라 다가오는 속임수 공격을 막아내세요!
               </p>
             </div>
             {mode === '1p' && aiAttackCountdown !== null && (
@@ -162,10 +162,10 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
             >
               <Rocket className="w-4 h-4" />
               {cooldown
-                ? '공격 판정 처리 중...'
+                ? '결과 확인 중...'
                 : selectedAttack
-                ? '🚀 프롬프트 공격 전송'
-                : '공격 카드를 먼저 선택하세요'}
+                ? '🚀 속임수 공격 보내기'
+                : '공격 카드를 먼저 고르세요'}
             </button>
           </div>
         </>

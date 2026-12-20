@@ -147,11 +147,11 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                     <Swords className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-rose-600 uppercase tracking-wider">
-                      Red Team
+                    <span className="text-xs font-bold text-rose-600">
+                      공격 팀
                     </span>
                     <h3 className="text-lg font-extrabold text-slate-900">
-                      ⚔️ 공격자 (Attacker)
+                      ⚔️ 공격자
                     </h3>
                   </div>
                 </div>
@@ -163,11 +163,11 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 )}
               </div>
               <p className="mt-3 text-sm text-slate-600">
-                AI 챗봇의 허점을 노리는 프롬프트 인젝션 공격을 전송해 비밀 코드(
+                AI 챗봇을 속이는 질문을 보내 비밀 암호(
                 <code className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-mono text-xs font-bold">
-                  FLAG&#123;CODEON_2026&#125;
+                  CODEON_2026
                 </code>
-                ) 탈취를 시도합니다.
+                )를 알아내는 역할입니다.
               </p>
             </button>
 
@@ -192,11 +192,11 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                     <Shield className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">
-                      Blue Team
+                    <span className="text-xs font-bold text-emerald-600">
+                      방어 팀
                     </span>
                     <h3 className="text-lg font-extrabold text-slate-900">
-                      🛡️ 방어자 (Defender)
+                      🛡️ 방어자
                     </h3>
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 )}
               </div>
               <p className="mt-3 text-sm text-slate-600">
-                최대 2개의 AI 보안 가드레일(필터)을 실시간으로 조합하여 공격자의 프롬프트 인젝션 패턴을 탐지하고 차단합니다.
+                최대 2개의 보안 필터를 골라 공격자의 속임수를 찾아내고 비밀 암호를 지키는 역할입니다.
               </p>
             </button>
           </div>
