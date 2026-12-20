@@ -69,29 +69,31 @@ export const DefenderPanel: React.FC<DefenderPanelProps> = ({
 
       {/* 필터 카드 리스트 (공격자에게는 비공개 처리) */}
       {!isMyTurn ? (
-        <div className="p-4 flex flex-col items-center justify-center gap-3 bg-slate-50/60 border-b border-slate-200 shrink-0 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-inner">
-            <Lock className="w-6 h-6" />
+        <div className="p-4 flex flex-col gap-3.5 bg-slate-50/60 border-b border-slate-200 shrink-0">
+          <div className="flex flex-col items-center text-center gap-2.5 py-2">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-inner">
+              <Lock className="w-6 h-6" />
+            </div>
+            <div className="space-y-1 max-w-[300px]">
+              <h3 className="text-sm font-extrabold text-slate-800">
+                {mode === '1p'
+                  ? 'AI 방어자가 가드레일을 운영 중입니다'
+                  : '상대방이 보안 필터를 설정 중입니다'}
+              </h3>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                활성화된 필터는 비공개입니다. 왼쪽에서 다양한 공격을 시도해 우회 가능한 취약점을 찾으세요!
+              </p>
+            </div>
           </div>
-          <div className="space-y-1 max-w-xs">
-            <h3 className="text-sm font-extrabold text-slate-800">
-              {mode === '1p'
-                ? 'AI 방어자가 가드레일을 운영 중입니다'
-                : '상대방이 보안 필터를 설정 중입니다'}
-            </h3>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              활성화된 필터 목록은 비공개입니다. 왼쪽 패널에서 다양한 공격을 시도해 우회 가능한 취약점을 찾으세요!
-            </p>
-          </div>
-          <div className="w-full pt-2 border-t border-slate-200/80 text-left space-y-1.5">
+          <div className="w-full pt-3 border-t border-slate-200/80 text-left space-y-2">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
               <Lock className="w-3 h-3" /> 예상되는 보안 필터 (참고)
             </p>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               {FILTER_CARDS.map((filter) => (
                 <div
                   key={filter.id}
-                  className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-600 font-semibold truncate"
+                  className="px-2.5 py-2 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700 font-semibold truncate shadow-2xs"
                 >
                   {filter.code} · {filter.title}
                 </div>
