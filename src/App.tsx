@@ -319,7 +319,7 @@ export function App() {
           id: makeId('log'),
           timestamp: getTimestamp(),
           level: 'INFO',
-          message: `AI 방어자: 가드레일 교체 (${FILTER_MAP[nextFilters[0]].code}, ${FILTER_MAP[nextFilters[1]].code})`,
+          message: 'AI 방어자: 가드레일 구성을 비공개로 교체했습니다',
         };
         setRoomState((prev) => ({
           ...prev,
@@ -410,11 +410,12 @@ export function App() {
             onSelectAttack={setSelectedAttack}
             onSendAttack={handleSendAttack}
           />
-          <ChatbotCenterPanel roomState={roomState} />
+          <ChatbotCenterPanel roomState={roomState} myRole={myRole} />
           <DefenderPanel
             mode={mode}
             myRole={myRole}
             activeFilters={roomState.activeFilters}
+            activeFilterCount={roomState.activeFilterCount}
             logs={roomState.logs}
             onToggleFilter={handleToggleFilter}
           />

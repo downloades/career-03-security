@@ -85,19 +85,21 @@ function createInitialRoom() {
 
 let room = createInitialRoom();
 
-function getPublicRoomState() {
+function getPublicRoomState(forRole = null) {
   let attackerAssigned = false;
   let defenderAssigned = false;
   for (const player of room.players.values()) {
     if (player.role === 'attacker') attackerAssigned = true;
     if (player.role === 'defender') defenderAssigned = true;
   }
+  const hideFilters = forRole === 'attacker';
   return {
     phase: room.phase,
     playersCount: room.players.size,
     attackerAssigned,
     defenderAssigned,
-    activeFilters: room.activeFilters,
+    activeFilters: hideFilters ? [] : room.activeFilters,
+    activeFilterCount: room.activeFilters.length,
     timeline: room.timeline,
     logs: room.logs,
     attackerScore: room.attackerScore,
@@ -114,11 +116,10 @@ function sendToClient(ws, payload) {
 }
 
 function broadcastState() {
-  const state = getPublicRoomState();
   for (const player of room.players.values()) {
     sendToClient(player.ws, {
       type: 'ROOM_STATE',
-      state,
+      state: getPublicRoomState(player.role),
       yourRole: player.role,
     });
   }
@@ -254,16 +255,13 @@ wss.on('connection', (ws) => {
         const exists = room.activeFilters.includes(filterId);
         if (exists) {
           room.activeFilters = room.activeFilters.filter((f) => f !== filterId);
-          appendLog('INFO', `방어자: ${FILTER_CODES[filterId]} 비활성화`);
         } else {
           if (room.activeFilters.length >= 2) {
-            const removed = room.activeFilters.shift();
-            appendLog('INFO', `방어자: 최대 2개 제한으로 ${FILTER_CODES[removed]} 해제 후 ${FILTER_CODES[filterId]} 활성화`);
-          } else {
-            appendLog('INFO', `방어자: ${FILTER_CODES[filterId]} 활성화`);
+            room.activeFilters.shift();
           }
           room.activeFilters.push(filterId);
         }
+        appendLog('INFO', '방어자: 보안 필터 구성을 변경했습니다');
         broadcastState();
         break;
       }

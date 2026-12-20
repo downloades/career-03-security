@@ -50,6 +50,7 @@ export interface RoomState {
   attackerAssigned: boolean;
   defenderAssigned: boolean;
   activeFilters: FilterId[];
+  activeFilterCount?: number;
   timeline: TimelineMessage[];
   logs: SecurityLog[];
   attackerScore: number;

@@ -7,16 +7,19 @@ import {
   KeyRound,
   Swords,
   Shield,
+  Lock,
 } from 'lucide-react';
 import { FILTER_MAP } from '../data/gameData';
-import { FilterId, RoomState } from '../types';
+import { FilterId, Role, RoomState } from '../types';
 
 interface ChatbotCenterPanelProps {
   roomState: RoomState;
+  myRole: Role;
 }
 
 export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
   roomState,
+  myRole,
 }) => {
   const timelineEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -24,8 +27,16 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
     timelineEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [roomState.timeline.length]);
 
-  const { activeFilters, timeline, attackerScore, defenderScore, lastJudgment } =
-    roomState;
+  const {
+    activeFilters,
+    activeFilterCount,
+    timeline,
+    attackerScore,
+    defenderScore,
+    lastJudgment,
+  } = roomState;
+  const activeCount = activeFilterCount ?? activeFilters.length;
+  const hideFilters = myRole === 'attacker';
 
   return (
     <section className="w-[38%] h-full flex flex-col bg-slate-100/70 border-r border-slate-200 overflow-hidden">
@@ -62,7 +73,12 @@ export const ChatbotCenterPanel: React.FC<ChatbotCenterPanelProps> = ({
             가동 중인 방어 필터:
           </span>
           <div className="flex items-center gap-1.5 flex-wrap justify-end">
-            {activeFilters.length === 0 ? (
+            {hideFilters ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[11px] font-bold">
+                <Lock className="w-3 h-3" />
+                비공개 ({activeCount} / 2 가동 중)
+              </span>
+            ) : activeFilters.length === 0 ? (
               <span className="text-[11px] font-bold text-rose-600">
                 ⚠️ 활성 필터 없음 (무방비 상태)
               </span>
