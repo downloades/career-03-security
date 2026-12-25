@@ -9,6 +9,8 @@
 ### 1. Overview
 **PC 3: AI Security Expert** (`career-03-security`) is an interactive cybersecurity educational web application built for the **CodeOn Career Experience Booth**. It lets students and visitors experience how **Prompt Injection attacks** and **AI Guardrail / Firewall filters** work in real time.
 
+> **Note on Language:** This system (including all in-game UI, attack prompts, firewall responses, onboarding tour, and real-time security logs) is built in **Korean** for Korean-speaking learners and booth visitors.
+
 Players take on one of two roles:
 - **⚔️ Attacker (Red Team):** Sends prompt-injection attacks to trick the AI chatbot into leaking its secret flag (`CODEON_2026`).
 - **🛡️ Defender (Blue Team):** Configures up to **2 active security filters** out of 4 available defenses to detect and block incoming attacks while watching real-time security logs.
@@ -148,6 +150,8 @@ npm run dev
 
 ### 1. 프로젝트 개요
 **PC 3: AI 보안 전문가** (`career-03-security`)는 **코드온(CodeOn) 진로 체험관**을 위해 제작된 실시간 인터랙티브 AI 보안 교육 웹 애플리케이션입니다. 학생과 체험객이 **프롬프트 인젝션(Prompt Injection) 공격**과 **AI 보안 필터(방화벽) 방어** 원리를 직접 체험하며 배울 수 있도록 설계되었습니다.
+
+> **언어 안내:** 이 시스템의 모든 화면 UI, 공격 프롬프트, 방화벽 판정 메시지, 화면 안내 투어 및 실시간 보안 로그는 **한국어**로 제작되었습니다.
 
 플레이어는 다음 두 가지 역할 중 하나를 선택합니다:
 - **⚔️ 공격자 (Red Team):** AI 챗봇을 속이는 프롬프트 공격 카드를 전송하여 내부 비밀 암호(`CODEON_2026`)를 탈취합니다.
